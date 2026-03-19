@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.max.vaccinetracker.app-mergeDebugResources-38:/values-v22/values-v22.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\maing\\.gradle\\caches\\9.0-milestone-1\\transforms\\8337bb2ab9e1a27b78ffaa3b9c175f1d\\transformed\\appcompat-1.6.1\\res\\values-v22\\values-v22.xml",
+                    "from": {
+                        "startLines": "2,3,4,9",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,130,217,487",
+                        "endLines": "2,3,8,13",
+                        "endColumns": "74,86,12,12",
+                        "endOffsets": "125,212,482,764"
+                    }
+                }
+            ]
+        }
+    ]
+}

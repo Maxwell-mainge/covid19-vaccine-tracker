@@ -1,0 +1,90 @@
+[
+    {
+        "merged": "com.max.vaccinetracker.app-merged_res-40:/drawable_ic_group.xml.flat",
+        "source": "com.max.vaccinetracker.app-main-42:/drawable/ic_group.xml"
+    },
+    {
+        "merged": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-merged_res-40:\\layout_activity_view_users.xml.flat",
+        "source": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-main-42:\\layout\\activity_view_users.xml"
+    },
+    {
+        "merged": "com.max.vaccinetracker.app-merged_res-40:/drawable_ic_records.xml.flat",
+        "source": "com.max.vaccinetracker.app-main-42:/drawable/ic_records.xml"
+    },
+    {
+        "merged": "com.max.vaccinetracker.app-merged_res-40:/drawable_ic_vaccine.xml.flat",
+        "source": "com.max.vaccinetracker.app-main-42:/drawable/ic_vaccine.xml"
+    },
+    {
+        "merged": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-merged_res-40:\\layout_activity_login.xml.flat",
+        "source": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-main-42:\\layout\\activity_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-merged_res-40:\\layout_activity_profile.xml.flat",
+        "source": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-main-42:\\layout\\activity_profile.xml"
+    },
+    {
+        "merged": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-merged_res-40:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-main-42:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-merged_res-40:\\layout_activity_add_vaccination_record.xml.flat",
+        "source": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-main-42:\\layout\\activity_add_vaccination_record.xml"
+    },
+    {
+        "merged": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-merged_res-40:\\layout_activity_register.xml.flat",
+        "source": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-main-42:\\layout\\activity_register.xml"
+    },
+    {
+        "merged": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-merged_res-40:\\drawable_ic_moon.xml.flat",
+        "source": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-main-42:\\drawable\\ic_moon.xml"
+    },
+    {
+        "merged": "com.max.vaccinetracker.app-merged_res-40:/drawable_ic_calendar.xml.flat",
+        "source": "com.max.vaccinetracker.app-main-42:/drawable/ic_calendar.xml"
+    },
+    {
+        "merged": "com.max.vaccinetracker.app-merged_res-40:/drawable_ic_person.xml.flat",
+        "source": "com.max.vaccinetracker.app-main-42:/drawable/ic_person.xml"
+    },
+    {
+        "merged": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-merged_res-40:\\layout_activity_admin_dashboard.xml.flat",
+        "source": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-main-42:\\layout\\activity_admin_dashboard.xml"
+    },
+    {
+        "merged": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-merged_res-40:\\layout_activity_view_appointments.xml.flat",
+        "source": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-main-42:\\layout\\activity_view_appointments.xml"
+    },
+    {
+        "merged": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-merged_res-40:\\layout_activity_vaccination_records.xml.flat",
+        "source": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-main-42:\\layout\\activity_vaccination_records.xml"
+    },
+    {
+        "merged": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-merged_res-40:\\layout_activity_manage_centers.xml.flat",
+        "source": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-main-42:\\layout\\activity_manage_centers.xml"
+    },
+    {
+        "merged": "com.max.vaccinetracker.app-merged_res-40:/drawable_ic_hospital.xml.flat",
+        "source": "com.max.vaccinetracker.app-main-42:/drawable/ic_hospital.xml"
+    },
+    {
+        "merged": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-merged_res-40:\\layout_activity_book_appointment.xml.flat",
+        "source": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-main-42:\\layout\\activity_book_appointment.xml"
+    },
+    {
+        "merged": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-merged_res-40:\\drawable_ic_sun.xml.flat",
+        "source": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-main-42:\\drawable\\ic_sun.xml"
+    },
+    {
+        "merged": "com.max.vaccinetracker.app-merged_res-40:/drawable_ic_clipboard.xml.flat",
+        "source": "com.max.vaccinetracker.app-main-42:/drawable/ic_clipboard.xml"
+    },
+    {
+        "merged": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-merged_res-40:\\layout_activity_user_dashboard.xml.flat",
+        "source": "C:\\Users\\maing\\.gradle\\daemon\\9.0-milestone-1\\com.max.vaccinetracker.app-main-42:\\layout\\activity_user_dashboard.xml"
+    },
+    {
+        "merged": "com.max.vaccinetracker.app-merged_res-40:/drawable_ic_logout.xml.flat",
+        "source": "com.max.vaccinetracker.app-main-42:/drawable/ic_logout.xml"
+    }
+]

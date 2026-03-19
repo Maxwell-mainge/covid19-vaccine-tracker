@@ -1,0 +1,7 @@
+<resources>
+    <color name="primary_blue">#1976D2</color>        <!-- Your teal/blue theme -->
+    <color name="primary_blue_variant">#1565C0</color>
+    <color name="secondary_grey">#B0B0B0</color>     <!-- Grey buttons -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

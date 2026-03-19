@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.max.vaccinetracker.app-mergeDebugResources-38:/values-h320dp-port-v13/values-h320dp-port-v13.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\maing\\.gradle\\caches\\9.0-milestone-1\\transforms\\ef0643eb25cc15014d7979163b87554b\\transformed\\material-1.11.0\\res\\values-h320dp-port-v13\\values-h320dp-port-v13.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "63",
+                        "endOffsets": "114"
+                    }
+                }
+            ]
+        }
+    ]
+}

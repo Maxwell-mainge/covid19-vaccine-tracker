@@ -1,0 +1,180 @@
+# SETUP INSTRUCTIONS - COVID-19 Vaccine Tracker
+
+## IMPORTANT: Read this first!
+
+This project has been pre-configured to work with your Android Studio setup. Follow these exact steps:
+
+## Step 1: Copy Files to Your Project
+
+1. **Close Android Studio** if it's open
+
+2. **Navigate to your existing project folder:**
+   `C:\Users\maing\OneDrive\Documents\covid19vaccinetracker`
+
+3. **BACKUP your current project** (just in case)
+   - Copy the entire folder and rename it to `covid19vaccinetracker_backup`
+
+4. **Copy ALL files from this downloaded folder** to your project folder
+   - Say YES to replace all existing files
+
+## Step 2: Open in Android Studio
+
+1. **Open Android Studio**
+2. **File → Open** → Select your project folder
+3. Wait for Android Studio to load the project
+
+## Step 3: Sync Project
+
+1. When Android Studio opens the project, it will ask to sync
+2. Click **"Sync Now"** 
+3. Wait for sync to complete (2-5 minutes)
+4. **Ignore warnings** - they won't stop the app from working
+
+## Step 4: Build Project
+
+1. Go to **Build → Rebuild Project**
+2. Wait for build to complete
+3. You should see **"BUILD SUCCESSFUL"** at the bottom
+
+## Step 5: Run the App
+
+1. Click the green **Run** button (▶️) at the top
+2. Select an emulator or connected device
+3. Wait for the app to install and launch
+
+## Testing the App
+
+### Test as Regular User:
+1. Click "Don't have an account? Register"
+2. Fill in all fields:
+   - Name: Test User
+   - Email: test@example.com
+   - Password: test123
+   - ID Number: 12345678
+   - DOB: 2000-01-01
+   - Phone: 0712345678
+3. Click "Register"
+4. Login with your credentials
+5. You'll see the User Dashboard
+
+### Test as Admin:
+1. Logout from user account
+2. Login with admin credentials:
+   - Email: admin@vaccine.com
+   - Password: admin123
+3. You'll see the Admin Dashboard with statistics
+
+## What Works Now
+
+✅ User Registration
+✅ User Login  
+✅ Admin Login
+✅ User Dashboard (shows appointment and record counts)
+✅ Admin Dashboard (shows statistics)
+✅ Logout functionality
+✅ Data persistence (data saves across app restarts)
+
+## What's NOT Implemented Yet (Future Work)
+
+❌ Booking appointments screen
+❌ Viewing appointments list
+❌ Viewing vaccination records
+❌ Admin adding vaccination records
+❌ Certificate generation
+
+## Troubleshooting
+
+### Build Errors
+- Make sure you replaced ALL files
+- Try: File → Invalidate Caches → Invalidate and Restart
+- Clean and Rebuild: Build → Clean Project, then Build → Rebuild Project
+
+### App Crashes on Launch
+- Check LogCat (bottom of Android Studio) for error messages
+- Make sure you're using an emulator with API 24 or higher
+
+### Sync Fails
+- Check internet connection
+- Wait longer - first sync can take 5-10 minutes
+- Try: File → Sync Project with Gradle Files
+
+## Project Structure
+
+```
+app/src/main/
+├── java/com/max/vaccinetracker/
+│   ├── MainActivity.kt              # Splash screen
+│   ├── models/                      # Data classes
+│   │   ├── User.kt
+│   │   ├── Appointment.kt
+│   │   └── VaccinationRecord.kt
+│   ├── utils/                       # Helper classes
+│   │   ├── DataManager.kt           # Handles all data operations
+│   │   └── SessionManager.kt        # Handles login sessions
+│   └── ui/
+│       ├── auth/                    # Login & Register
+│       │   ├── LoginActivity.kt
+│       │   └── RegisterActivity.kt
+│       ├── user/                    # User screens
+│       │   └── UserDashboardActivity.kt
+│       └── admin/                   # Admin screens
+│           └── AdminDashboardActivity.kt
+└── res/
+    ├── layout/                      # All XML layouts
+    └── values/                      # Colors, strings, themes
+```
+
+## How Data Storage Works
+
+- Uses **SharedPreferences** with **Gson** (JSON serialization)
+- No Room Database required (simpler!)
+- Data persists across app restarts
+- Each user's data is separate
+- Admin can see all data
+
+## Adding More Features
+
+To add more screens (like viewing appointments):
+
+1. Create new Activity in appropriate package
+2. Create corresponding XML layout
+3. Add activity to AndroidManifest.xml
+4. Use DataManager to get/save data
+5. Add button in dashboard to navigate to new screen
+
+## Need Help?
+
+1. Check LogCat for error messages
+2. Google the error message
+3. Check Android documentation
+4. Ask your lecturer/classmates
+
+## Presentation Tips
+
+Focus on:
+- ✅ Working authentication system
+- ✅ Role-based access (User vs Admin)
+- ✅ Data persistence
+- ✅ Clean UI design
+- ✅ Proper project structure
+
+Mention as "Future Work":
+- Additional screens for full CRUD operations
+- Notifications
+- QR code certificates
+- PDF export
+
+## Final Checklist Before Presentation
+
+- [ ] App builds without errors
+- [ ] Can register new user
+- [ ] Can login as user
+- [ ] Can login as admin
+- [ ] User dashboard shows correct counts
+- [ ] Admin dashboard shows statistics
+- [ ] Logout works
+- [ ] Data persists after closing app
+- [ ] Prepared screenshots for presentation
+- [ ] Practiced demo (2-3 minutes max)
+
+Good luck with your presentation!

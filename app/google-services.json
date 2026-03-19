@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1038468757812",
+    "project_id": "com-max-vaccinetracker",
+    "storage_bucket": "com-max-vaccinetracker.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1038468757812:android:c6c69259317ba328cccd61",
+        "android_client_info": {
+          "package_name": "com.max.vaccinetracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAgU4XSdh_9CfTaxvu6FufWk3chI7s1D74"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

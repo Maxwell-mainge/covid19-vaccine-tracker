@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.max.vaccinetracker">
+
+    <application
+        android:allowBackup="true"
+        android:label="Vaccine Tracker"
+        android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
+
+        <!-- Authentication screens -->
+        <activity android:name=".ui.auth.LoginActivity" />
+        <activity android:name=".ui.auth.RegisterActivity" />
+
+        <!-- User and admin dashboards -->
+        <activity android:name=".ui.user.UserDashboardActivity" />
+        <activity android:name=".ui.user.BookAppointmentActivity" />
+        <activity android:name=".ui.user.VaccinationRecordsActivity" />
+        <activity android:name=".ui.user.ProfileActivity" />
+        <activity android:name=".ui.admin.AdminDashboardActivity" />
+        <activity android:name=".ui.admin.ViewUsersActivity" />
+        <activity android:name=".ui.admin.ViewAppointmentsActivity" />
+        <activity android:name=".ui.admin.ManageCentersActivity" />
+        <activity android:name=".ui.admin.AddVaccinationRecordActivity" />
+
+        <!-- Main launcher activity -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>
