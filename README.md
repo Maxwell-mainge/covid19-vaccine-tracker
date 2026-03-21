@@ -1,123 +1,157 @@
-# COVID-19 Vaccine Tracker - Android App
+# COVID-19 Vaccine Tracker
 
-## Project Overview
-A mobile application to track COVID-19 vaccination appointments and records with user authentication and admin functionality.
+An Android mobile application for booking, managing and tracking COVID-19 vaccination appointments, with separate user and admin experiences.
+
+Built with Kotlin, Firebase Authentication, and Cloud Firestore.
+
+---
 
 ## Features
-- User Registration & Login
-- Book Vaccination Appointments
-- View Vaccination Records
-- Admin Dashboard (view all users, appointments, add records)
-- Digital Vaccine Certificate
 
-## Default Admin Credentials
-- Email: admin@vaccine.com
-- Password: admin123
+### User
+- Register and login with email and password
+- Password reset via email
+- Book vaccination appointments at available centres with real-time slot availability
+- View upcoming and past appointments with status tracking
+- Cancel pending appointments
+- View vaccination records in a passport-style card layout
+- Edit profile (name and phone number)
+- About COVID-19 health information screen
+- Help & Contact screen with FAQ
 
-## Setup Instructions
+### Admin
+- Admin dashboard with live system statistics
+- View and search all registered users
+- Add vaccination records for any user
+- View, confirm, complete or cancel appointments
+- Provide cancellation reasons when cancelling appointments
+- Manage vaccination centres (add/delete, set slot capacity)
+- View per-user vaccination record history
+- Admin profile management
 
-### 1. Copy Project Files
-Copy all the files from this folder structure into your Android Studio project:
-- Replace `app/build.gradle.kts`
-- Replace `build.gradle.kts` (root)
-- Replace `settings.gradle.kts`
-- Copy all files in `app/src/main/` to your project's `app/src/main/`
+---
 
-### 2. Sync Project
-- Open Android Studio
-- File → Sync Project with Gradle Files
-- Wait for sync to complete
+## Tech Stack
 
-### 3. Build Project
-- Build → Rebuild Project
-- Wait for build to complete
+| Layer | Technology |
+|-------|------------|
+| Language | Kotlin |
+| UI | XML Layouts + Programmatic Views |
+| Authentication | Firebase Authentication |
+| Database | Cloud Firestore |
+| Session Management | SharedPreferences |
+| Min SDK | API 24 (Android 7.0) |
+| Target SDK | API 34 |
 
-### 4. Run App
-- Click the green "Run" button or press Shift+F10
-- Select an emulator or connected device
+---
 
 ## Project Structure
+
 ```
 app/src/main/
 ├── java/com/max/vaccinetracker/
-│   ├── models/           # Data models (User, Appointment, VaccinationRecord)
-│   ├── utils/            # Utilities (DataManager, SessionManager)
+│   ├── models/
+│   │   ├── User.kt
+│   │   ├── Appointment.kt
+│   │   ├── VaccinationRecord.kt
+│   │   └── VaccinationCenter.kt
+│   ├── utils/
+│   │   ├── DataManager.kt        # All Firestore CRUD operations
+│   │   └── SessionManager.kt     # Login session via SharedPreferences
 │   ├── ui/
-│   │   ├── auth/         # Login & Register screens
-│   │   ├── user/         # User dashboard & features
-│   │   └── admin/        # Admin dashboard & features
-│   └── MainActivity.kt   # Entry point
+│   │   ├── auth/                 # Login & Register
+│   │   ├── user/                 # User dashboard, booking, records, profile
+│   │   ├── admin/                # Admin dashboard, users, appointments, centres
+│   │   ├── AboutCovidActivity.kt
+│   │   └── HelpActivity.kt
+│   └── MainActivity.kt           # Splash screen entry point
 ├── res/
-│   ├── layout/           # XML layouts
-│   └── values/           # Strings, colors, themes
+│   ├── layout/                   # XML layouts
+│   ├── drawable/                 # Icons and shape drawables
+│   └── values/                   # Colors, strings, themes
 └── AndroidManifest.xml
 ```
 
-## Data Storage
-- Uses SharedPreferences with Gson for JSON serialization
-- No external database required
-- Data persists across app sessions
+---
 
-## Key Components
+## Setup
 
-### Models
-- **User**: User account information
-- **Appointment**: Vaccination appointment details
-- **VaccinationRecord**: Completed vaccination records
+### Prerequisites
+- Android Studio (latest version)
+- A Firebase project with Authentication and Firestore enabled
+- `google-services.json` placed in the `app/` directory
 
-### Utilities
-- **DataManager**: Handles all data operations (CRUD)
-- **SessionManager**: Manages user login sessions
+### Steps
+1. Clone the repository
+2. Open the project in Android Studio
+3. Add your `google-services.json` to `app/`
+4. Set up Firestore security rules (see below)
+5. Sync project with Gradle files
+6. Build and run on an emulator or device (API 24+)
 
-### UI Screens
-1. **MainActivity**: Splash/Welcome screen
-2. **LoginActivity**: User login
-3. **RegisterActivity**: New user registration
-4. **UserDashboardActivity**: User's main screen
-5. **AdminDashboardActivity**: Admin's main screen
+### Firestore Security Rules
 
-## Testing the App
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if request.auth != null &&
+                  get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "ADMIN";
+    }
+    match /appointments/{appointmentId} {
+      allow read, write: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow read, write: if request.auth != null &&
+                         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "ADMIN";
+    }
+    match /vaccination_records/{recordId} {
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow read, write: if request.auth != null &&
+                         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "ADMIN";
+    }
+    match /vaccination_centers/{centerId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null &&
+                   get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "ADMIN";
+    }
+  }
+}
+```
 
-### As Regular User:
-1. Register a new account
-2. Login with your credentials
-3. Book an appointment
-4. View your records (admin must add them)
+---
 
-### As Admin:
-1. Login with admin credentials
-2. View all users and appointments
-3. Add vaccination records for users
-4. View statistics
+## Admin Account Setup
 
-## Troubleshooting
+Create an admin account by registering normally through the app, then manually set `"role": "ADMIN"` on that user's document in the Firestore console.
 
-### Build Errors
-- Ensure you're using Android Studio with Kotlin support
-- Check that compileSdk = 34 is supported
-- Verify internet connection for Gradle sync
+> **Note:** Do not commit admin credentials to the repository.
 
-### Runtime Errors
-- Check AndroidManifest.xml is properly configured
-- Ensure all activities are registered
-- Verify minimum SDK (API 24 / Android 7.0)
+---
 
 ## Future Enhancements
-- Push notifications for appointments
-- QR code generation for certificates
-- Export records as PDF
-- Multi-language support
+
+- Push notifications for appointment reminders
+- PDF export of vaccination certificate
+- QR code generation for digital certificates
 - Dark mode
+- Multi-language support (Swahili, English)
+
+---
 
 ## Requirements
-- Android Studio (latest version)
+
+- Android Studio with Kotlin support
 - Minimum SDK: API 24 (Android 7.0)
 - Target SDK: API 34
-- Kotlin support
+- Active internet connection (Firebase)
+
+---
 
 ## License
-Educational project for CUEA Mobile App Development course
+
+Educational project — Introduction to Mobile Programming, CUEA.
 
 ## Author
-[Maxwell Mainge]
-Date: February 2026
+
+Maxwell Mainge — March 2026
